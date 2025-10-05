@@ -6,7 +6,7 @@
 /*   By: pkongkha <pkongkha@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/05 19:47:56 by pkongkha          #+#    #+#             */
-/*   Updated: 2025/10/05 20:16:08 by pkongkha         ###   ########.fr       */
+/*   Updated: 2025/10/05 20:35:32 by pkongkha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,9 @@
 void	ft_printf_conv_deci(struct s_ft_prinf_info *pf_info, int num,
 	struct s_ft_printf_buffer *pf_buf)
 {
-	size_t	digits = ft_printf_conv_nbrbase(buf, num, "0123456789");
-	char	sign;
-	int		pad_width;
+	const size_t	digits = ft_printf_conv_nbrbase(buf, num, "0123456789");
+	char			sign;
+	int				pad_width;
 
 	if (num < 0)
 		sign = '-';
