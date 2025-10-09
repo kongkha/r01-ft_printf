@@ -6,7 +6,7 @@
 /*   By: pkongkha <pkongkha@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/05 18:32:37 by pkongkha          #+#    #+#             */
-/*   Updated: 2025/10/10 02:11:10 by pkongkha         ###   ########.fr       */
+/*   Updated: 2025/10/10 03:47:28 by pkongkha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,9 +18,11 @@ static size_t	count_digits(int num, int base_n)
 	size_t	digits;
 
 	digits = 1;
-	while (num)
+	while (1)
 	{
 		num /= base_n;
+		if (!num)
+			break ;
 		digits++;
 	}
 	return (digits);
@@ -32,8 +34,7 @@ size_t	ft_printf_conv_nbrbase(char *buf, int num, char *base)
 	const int		base_n = ft_strlen(base);
 	const size_t	digits = count_digits(num, base_n);
 
-	buf += digits;
-	*buf-- = '\0';
+	buf += digits - 1;
 	while (1)
 	{
 		*buf = base[(num % base_n) * neg];

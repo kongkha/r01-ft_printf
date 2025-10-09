@@ -6,7 +6,7 @@
 /*   By: pkongkha <pkongkha@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/05 20:26:16 by pkongkha          #+#    #+#             */
-/*   Updated: 2025/10/10 02:12:06 by pkongkha         ###   ########.fr       */
+/*   Updated: 2025/10/10 03:10:27 by pkongkha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 void	ft_printf_conv_udeci(struct s_ft_printf_info *pf_info, unsigned int num,
 	struct s_ft_printf_buffer *pf_buf)
 {
-	char			buf[10];
+	char			buf[11];
 	const ssize_t	digits = ft_printf_conv_unbrbase(buf, num, "0123456789");
 	int				pad_width;
 

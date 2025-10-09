@@ -6,7 +6,7 @@
 /*   By: pkongkha <pkongkha@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/05 18:37:05 by pkongkha          #+#    #+#             */
-/*   Updated: 2025/10/10 01:33:42 by pkongkha         ###   ########.fr       */
+/*   Updated: 2025/10/10 04:00:33 by pkongkha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,8 @@ bool	ft_printf_conv(struct s_ft_printf_info *pf_info, va_list ap,
 		ft_printf_conv_hex(pf_info, va_arg(ap, unsigned int), pf_buf);
 	else if (pf_info->spec == 'X')
 		ft_printf_conv_hex(pf_info, va_arg(ap, unsigned int), pf_buf);
-	else if (pf_info->spec != '%')
-		ft_printf_buffer_putc(pf_buf, pf_info->spec);
+	else if (pf_info->spec == '%')
+		ft_printf_buffer_putc(pf_buf, '%');
 	else
 		return (false);
 	return (true);

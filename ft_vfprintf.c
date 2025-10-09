@@ -6,7 +6,7 @@
 /*   By: pkongkha <pkongkha@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/03 01:36:23 by pkongkha          #+#    #+#             */
-/*   Updated: 2025/10/10 02:29:49 by pkongkha         ###   ########.fr       */
+/*   Updated: 2025/10/10 02:39:16 by pkongkha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,5 +62,6 @@ int	ft_vfprintf(int fd, const char *format, va_list ap)
 			ft_printf_buffer_putc(&ft_printf_buffer, *format);
 		format++;
 	}
+	ft_printf_buffer_flush(&ft_printf_buffer);
 	return (ft_printf_buffer.written);
 }
