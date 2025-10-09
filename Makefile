@@ -13,23 +13,24 @@ CC ?= cc
 
 NAME := libftprintf.a
 
+LIBFT_DIR := libft
+LIBFT := $(LIBFT_DIR)/libft.a
+
 .PHONY: all clean fclean re
 all: $(NAME) libft/libft.a
 clean:
+	$(MAKE) -C $(LIBFT_DIR) $@
 	$(RM) $(OBJS)
 fclean: clean
+	$(MAKE) -C $(LIBFT_DIR) $@
 	$(RM) $(NAME)
 re: fclean all
 
-libft/libft.a: libft
-	$(MAKE) -C libft $@
-
-so:
-	$(CC) -nostartfiles -fPIC $(CFLAGS) $(SRCS)
-	$(CC) -nostartfiles -shared -o libft.so $(OBJS)
-
-$(NAME): $(OBJS)
-	ar rcs $@ $^
+$(LIBFT): $(LIBFT_DIR)
+	$(MAKE) -C $< all
+$(NAME): $(LIBFT) $(OBJS)
+	cp $< $@
+	ar rcs $@ $(OBJS)
 $(BUILD_DIR)/%.o: $(SRCS_DIR)/%.c | $(BUILD_DIR)
 	$(CC) -c $(CFLAGS) -o $@ $<
 $(BUILD_DIR):

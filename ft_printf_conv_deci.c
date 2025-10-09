@@ -6,16 +6,17 @@
 /*   By: pkongkha <pkongkha@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/05 19:47:56 by pkongkha          #+#    #+#             */
-/*   Updated: 2025/10/05 20:35:32 by pkongkha         ###   ########.fr       */
+/*   Updated: 2025/10/10 01:39:34 by pkongkha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf_conv.h"
 
-void	ft_printf_conv_deci(struct s_ft_prinf_info *pf_info, int num,
+void	ft_printf_conv_deci(struct s_ft_printf_info *pf_info, int num,
 	struct s_ft_printf_buffer *pf_buf)
 {
-	const size_t	digits = ft_printf_conv_nbrbase(buf, num, "0123456789");
+	char			buf[10];
+	const ssize_t	digits = ft_printf_conv_nbrbase(buf, num, "0123456789");
 	char			sign;
 	int				pad_width;
 
@@ -33,10 +34,10 @@ void	ft_printf_conv_deci(struct s_ft_prinf_info *pf_info, int num,
 		pf_info->precision = digits;
 	pad_width = pf_info->width - pf_info->precision - (sign > 0);
 	if (!pf_info->left && pad_width > 0)
-		pf_printf_buffer_pad(pf_buffer, ' ', pad_width);
+		ft_printf_buffer_pad(pf_buf, ' ', pad_width);
 	if (pf_info->precision > digits)
-		pf_printf_buffer_pad(pf_buffer, '0', pf_info->precision - digits);
-	pf_printf_buffer_write(pf_buf, str, slen);
+		ft_printf_buffer_pad(pf_buf, '0', pf_info->precision - digits);
+	ft_printf_buffer_write(pf_buf, buf, digits);
 	if (pf_info->left && pad_width > 0)
-		pf_printf_buffer_pad(pf_buffer, ' ', pad_width);
+		ft_printf_buffer_pad(pf_buf, ' ', pad_width);
 }

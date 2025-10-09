@@ -6,11 +6,12 @@
 /*   By: pkongkha <pkongkha@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/03 01:35:42 by pkongkha          #+#    #+#             */
-/*   Updated: 2025/10/03 01:35:52 by pkongkha         ###   ########.fr       */
+/*   Updated: 2025/10/10 02:10:58 by pkongkha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf_buffer.h"
+#include <libft.h>
 
 bool	ft_printf_buffer_write(struct s_ft_printf_buffer *ft_printf_buffer,
 	const char *s, size_t count)
@@ -25,11 +26,10 @@ bool	ft_printf_buffer_write(struct s_ft_printf_buffer *ft_printf_buffer,
 		to_copy = ft_printf_buffer->write_end - ft_printf_buffer->write_ptr;
 		if (to_copy > count)
 			to_copy = count;
-		ft_memcpy(buf->write_ptr, s, to_copy);
-		buf->write_ptr += to_copy;
+		ft_memcpy(ft_printf_buffer->write_ptr, s, to_copy);
+		ft_printf_buffer->write_ptr += to_copy;
 		s += to_copy;
 		count -= to_copy;
 	}
 	return (true);
 }
-

@@ -6,11 +6,12 @@
 /*   By: pkongkha <pkongkha@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/05 18:32:37 by pkongkha          #+#    #+#             */
-/*   Updated: 2025/10/05 18:36:22 by pkongkha         ###   ########.fr       */
+/*   Updated: 2025/10/10 02:11:10 by pkongkha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf_conv.h"
+#include <libft.h>
 
 static size_t	count_digits(int num, int base_n)
 {
@@ -25,22 +26,21 @@ static size_t	count_digits(int num, int base_n)
 	return (digits);
 }
 
-static size_t	ft_printf_conv_nbrbase(char *buf, int num, char *base)
+size_t	ft_printf_conv_nbrbase(char *buf, int num, char *base)
 {
-	const int		neg = 1 - (2 * (n < 0));
+	const int		neg = 1 - (2 * (num < 0));
 	const int		base_n = ft_strlen(base);
 	const size_t	digits = count_digits(num, base_n);
 
 	buf += digits;
-	buf-- = '\0';
+	*buf-- = '\0';
 	while (1)
 	{
-		*buf = base[(n % base) * neg];
-		num /= base;
-		if (!n)
+		*buf = base[(num % base_n) * neg];
+		num /= base_n;
+		if (!num)
 			break ;
 		--buf;
 	}
-	return (digits)
+	return (digits);
 }
-

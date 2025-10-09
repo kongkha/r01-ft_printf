@@ -6,14 +6,14 @@
 /*   By: pkongkha <pkongkha@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/05 18:46:43 by pkongkha          #+#    #+#             */
-/*   Updated: 2025/10/05 19:32:26 by pkongkha         ###   ########.fr       */
+/*   Updated: 2025/10/10 01:45:01 by pkongkha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf_conv.h"
-#include "ft_printf_buffer.h"
+#include <libft.h>
 
-void	ft_printf_conv_str(struct s_ft_prinf_info *pf_info, char *str,
+void	ft_printf_conv_str(struct s_ft_printf_info *pf_info, char *str,
 	struct s_ft_printf_buffer *pf_buf)
 {
 	ssize_t	pad_width;
@@ -28,11 +28,11 @@ void	ft_printf_conv_str(struct s_ft_prinf_info *pf_info, char *str,
 	}
 	slen = ft_strlen(str);
 	if (pf_info->precision < slen)
-		slen = precision;
+		slen = pf_info->precision;
 	pad_width = pf_info->width - slen;
 	if (!pf_info->left && pad_width > 0)
-		pf_printf_buffer_pad(pf_buffer, ' ', pad_width);
-	pf_printf_buffer_write(pf_buf, str, slen);
+		ft_printf_buffer_pad(pf_buf, ' ', pad_width);
+	ft_printf_buffer_write(pf_buf, str, slen);
 	if (pf_info->left && pad_width > 0)
-		pf_printf_buffer_pad(pf_buffer, ' ', pad_width);
+		ft_printf_buffer_pad(pf_buf, ' ', pad_width);
 }
