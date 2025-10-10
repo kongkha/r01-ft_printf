@@ -6,7 +6,7 @@
 /*   By: pkongkha <pkongkha@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/03 01:40:12 by pkongkha          #+#    #+#             */
-/*   Updated: 2025/10/10 02:10:20 by pkongkha         ###   ########.fr       */
+/*   Updated: 2025/10/10 04:17:13 by pkongkha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ bool	ft_printf_buffer_pad(struct s_ft_printf_buffer *ft_printf_buffer,
 {
 	size_t	to_fill;
 
-	while (count--)
+	while (count)
 	{
 		if (ft_printf_buffer->write_ptr == ft_printf_buffer->write_end
 			&& !ft_printf_buffer_flush(ft_printf_buffer))
