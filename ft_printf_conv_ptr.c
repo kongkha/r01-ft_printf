@@ -6,10 +6,11 @@
 /*   By: pkongkha <pkongkha@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/05 20:29:02 by pkongkha          #+#    #+#             */
-/*   Updated: 2025/10/10 03:46:56 by pkongkha         ###   ########.fr       */
+/*   Updated: 2025/10/11 11:42:58 by pkongkha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <libft.h>
 #include "ft_printf_conv.h"
 
 static size_t	count_digits(size_t num)
@@ -54,21 +55,27 @@ static int	ft_max(int a, int b)
 void	ft_printf_conv_ptr(struct s_ft_printf_info *pf_info, void *ptr,
 	struct s_ft_printf_buffer *pf_buf)
 {
-	char			buf[sizeof(ptr) * 2];
-	const ssize_t	digits = ft_printf_conv_p(buf, (size_t) ptr);
-	const ssize_t	num_width = ft_max(digits, pf_info->precision) + 2;
+	char	buf[sizeof(ptr) * 2];
+	ssize_t	digits;
+	ssize_t	num_width;
 
 	if (ptr == NULL)
 	{
-		ft_printf_buffer_write(pf_buf, "(nil)", 5);
-		return ;
+		ft_memcpy(buf, "(nil)", 5);
+		digits = 5;
 	}
+	else
+		digits = ft_printf_conv_p(buf, (size_t) ptr);
+	num_width = ft_max(digits, pf_info->precision) + 2 * (ptr != NULL);
 	pf_info->pad = ' ';
 	if (!pf_info->left && pf_info->width > num_width)
 		ft_printf_buffer_pad(pf_buf, pf_info->pad, pf_info->width - num_width);
-	ft_printf_buffer_write(pf_buf, "0x", 2);
-	if (pf_info->precision > digits)
-		ft_printf_buffer_pad(pf_buf, '0', pf_info->precision - digits);
+	if (ptr != NULL)
+	{
+		ft_printf_buffer_write(pf_buf, "0x", 2);
+		if (pf_info->precision > digits)
+			ft_printf_buffer_pad(pf_buf, '0', pf_info->precision - digits);
+	}
 	ft_printf_buffer_write(pf_buf, buf, digits);
 	if (pf_info->left && pf_info->width > num_width)
 		ft_printf_buffer_pad(pf_buf, ' ', pf_info->width - num_width);

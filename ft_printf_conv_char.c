@@ -6,7 +6,7 @@
 /*   By: pkongkha <pkongkha@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/05 19:11:42 by pkongkha          #+#    #+#             */
-/*   Updated: 2025/10/10 01:35:48 by pkongkha         ###   ########.fr       */
+/*   Updated: 2025/10/10 04:12:38 by pkongkha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 void	ft_printf_conv_char(struct s_ft_printf_info *pf_info, char ch,
 	struct s_ft_printf_buffer *pf_buf)
 {
-	const int	pad_width = pf_info->width - 1;
+	const ssize_t	pad_width = pf_info->width - 1;
 
 	if (!pf_info->left && pad_width > 0)
 		ft_printf_buffer_pad(pf_buf, ' ', pad_width);

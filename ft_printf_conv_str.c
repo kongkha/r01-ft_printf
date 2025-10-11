@@ -6,7 +6,7 @@
 /*   By: pkongkha <pkongkha@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/05 18:46:43 by pkongkha          #+#    #+#             */
-/*   Updated: 2025/10/10 02:55:02 by pkongkha         ###   ########.fr       */
+/*   Updated: 2025/10/11 11:13:00 by pkongkha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,8 @@ void	ft_printf_conv_str(struct s_ft_printf_info *pf_info, char *str,
 			str = "";
 	}
 	slen = ft_strlen(str);
+	if (pf_info->precision != -1 && pf_info->precision < slen)
+		slen = pf_info->precision;
 	pad_width = pf_info->width - slen;
 	if (!pf_info->left && pad_width > 0)
 		ft_printf_buffer_pad(pf_buf, ' ', pad_width);
