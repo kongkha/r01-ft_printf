@@ -6,7 +6,7 @@
 /*   By: pkongkha <pkongkha@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/05 20:29:09 by pkongkha          #+#    #+#             */
-/*   Updated: 2025/10/10 04:46:51 by pkongkha         ###   ########.fr       */
+/*   Updated: 2025/10/11 11:19:18 by pkongkha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,21 +39,21 @@ static char	*get_alt_delim(char spec)
 void	ft_printf_conv_hex(struct s_ft_printf_info *pf_info, unsigned int num,
 	struct s_ft_printf_buffer *pf_buf)
 {
-	char	buf[sizeof(num) * 2];
-	ssize_t	digits = ft_printf_conv_unbrbase(buf, num, get_base(pf_info->spec));
-	ssize_t	di_width;
-
-	di_width = ft_max(digits, pf_info->precision)
+	char			buf[sizeof(num) * 2];
+	const ssize_t	digits
+		= ft_printf_conv_unbrbase(buf, num, get_base(pf_info->spec));
+	const ssize_t	num_width = ft_max(digits, pf_info->precision)
 		+ 2 * pf_info->alt * (num != 0);
+
 	if (pf_info->alt)
 		pf_info->pad = ' ';
-	if (!pf_info->left && pf_info->width > di_width)
-		ft_printf_buffer_pad(pf_buf, pf_info->pad, pf_info->width - di_width);
+	if (!pf_info->left && pf_info->width > num_width)
+		ft_printf_buffer_pad(pf_buf, pf_info->pad, pf_info->width - num_width);
 	if (pf_info->alt && num != 0)
-			ft_printf_buffer_write(pf_buf, get_alt_delim(pf_info->spec), 2);
+		ft_printf_buffer_write(pf_buf, get_alt_delim(pf_info->spec), 2);
 	if (pf_info->precision > digits)
 		ft_printf_buffer_pad(pf_buf, '0', pf_info->precision - digits);
 	ft_printf_buffer_write(pf_buf, buf, digits);
-	if (pf_info->left && pf_info->width > di_width)
-		ft_printf_buffer_pad(pf_buf, ' ', pf_info->width - di_width);
+	if (pf_info->left && pf_info->width > num_width)
+		ft_printf_buffer_pad(pf_buf, ' ', pf_info->width - num_width);
 }
